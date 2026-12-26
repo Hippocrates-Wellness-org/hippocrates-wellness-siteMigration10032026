@@ -483,3 +483,7 @@ body.hw-popup-open { overflow: hidden; }
 .podcast-searching .elementor-widget-shortcode:has(input.started) {
   display: none !important;
 }
+
+/* Events without a date yet (TBA) have nothing to add to a calendar */
+.event_google:has(a[data-date=""]),
+.event_ical:has(a[data-date=""]) { display: none; }

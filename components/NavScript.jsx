@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { handleCalendarClick } from './eventCalendar';
 
 // Minimal stand-in for the Elementor menu/form JS we don't ship.
 export default function NavScript() {
@@ -68,6 +69,7 @@ export default function NavScript() {
       e.preventDefault();
     };
     const onClick = (e) => {
+      if (handleCalendarClick(e)) return;
       const poster = e.target.closest('[data-hw-video]');
       if (poster) {
         openVideo(poster.getAttribute('data-hw-video'), poster);
