@@ -408,8 +408,9 @@ body.hw-popup-open { overflow: hidden; }
   width: calc((100% - (var(--e-image-carousel-slides-to-show, 3) - 1) * var(--hw-gap)) / var(--e-image-carousel-slides-to-show, 3));
 }
 
-/* body.elementor-page-2560 (post category archive template) background */
-.cms-archive.elementor-page-2560 {
+/* body.elementor-page-<id> backgrounds: 2560 post category archive, 2135 single event */
+.cms-archive.elementor-page-2560,
+.cms-the-resort.elementor-page-2135 {
   background-color: var(--e-global-color-8306182);
 }
 

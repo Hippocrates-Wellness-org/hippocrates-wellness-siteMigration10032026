@@ -28,6 +28,9 @@ const RECIPES_PATH = /^learning-centre\/meal-plans-recipes(?:\/\d+)?$/;
 // The podcast listing and its scraped pagination pages get the episode search
 const PODCAST_PATH = /^learning-centre\/podcast(?:\/\d+)?$/;
 
+// Doc types whose Elementor template styles body.elementor-page-<template>
+const TEMPLATE_CLASS_TYPES = ['archive', 'the-resort'];
+
 export function generateStaticParams() {
   return allPaths().map((p) => ({ slug: p.split('/') }));
 }
@@ -109,9 +112,9 @@ export default async function CmsPage({ params }) {
       postCssPath(doc.live_id || doc.id),
     ].filter((href, i, all) => href && all.indexOf(href) === i);
     return (
-      // Archive templates style body.elementor-page-<template>; the shared
+      // Some templates style body.elementor-page-<template>; the shared
       // <body> can't carry it, so the class goes here (see globals.css).
-      <article className={`cms-${doc.type} live${doc.type === 'archive' && doc.template_id ? ` elementor-page-${doc.template_id}` : ''}`}>
+      <article className={`cms-${doc.type} live${TEMPLATE_CLASS_TYPES.includes(doc.type) && doc.template_id ? ` elementor-page-${doc.template_id}` : ''}`}>
         {css.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         {BLOG_PATH.test(path) && <BlogSearch />}
         {RECIPES_PATH.test(path) && <RecipeTagFilter />}
