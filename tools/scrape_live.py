@@ -47,6 +47,8 @@ def extract_div(html, marker):
 def clean(s):
     s = s.replace('https://hippocrateswellness.org/', '/')
     s = s.replace('http://hippocrateswellness.org/', '/')
+    # bare home URL (logo, breadcrumbs): keep it a link to / rather than an empty href
+    s = re.sub(r'href=(["\'])https?://hippocrateswellness\.org\1', r'href=\1/\1', s)
     s = s.replace('https://hippocrateswellness.org', '')
     # strip elementor editor/JS noise that needs the WP runtime
     s = re.sub(r'<script\b[^>]*>.*?</script>', '', s, flags=re.S)
