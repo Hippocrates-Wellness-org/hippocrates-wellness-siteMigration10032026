@@ -487,3 +487,8 @@ body.hw-popup-open { overflow: hidden; }
 /* Events without a date yet (TBA) have nothing to add to a calendar */
 .event_google:has(a[data-date=""]),
 .event_ical:has(a[data-date=""]) { display: none; }
+
+/* Elementor shrinks linked SVGs to 48px (.elementor-widget-image a img[src$=".svg"]);
+   keep the linked footer logo at the size of the original unlinked one. */
+[data-elementor-type="footer"] .elementor-widget-image a[href="/"] { display: block; }
+[data-elementor-type="footer"] .elementor-widget-image a[href="/"] img[src$="logo-wellness.svg"] { width: 800px; }
