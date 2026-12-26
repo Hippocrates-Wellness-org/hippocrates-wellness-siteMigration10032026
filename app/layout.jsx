@@ -64,7 +64,8 @@ const WP_CSS = [
   '/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min.css',
   '/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css',
   '/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css',
-  '/wp-content/uploads/elementor/css/post-10859.css',      // header template
+  // Uploads are cached immutably for a year: bump ?v= whenever this file changes.
+  '/wp-content/uploads/elementor/css/post-10859.css?v=20261226',      // header template
   '/wp-content/uploads/elementor/css/post-10885.css',      // footer template
   '/vendor/slick-carousel/1.9.0/slick.min.css',
   '/vendor/slick-carousel/1.9.0/slick-theme.css',
