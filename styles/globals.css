@@ -492,3 +492,14 @@ body.hw-popup-open { overflow: hidden; }
    keep the linked footer logo at the size of the original unlinked one. */
 [data-elementor-type="footer"] .elementor-widget-image a[href="/"] { display: block; }
 [data-elementor-type="footer"] .elementor-widget-image a[href="/"] img[src$="logo-wellness.svg"] { width: 800px; }
+
+/* Sales line beside the announcement bar's booking link. The gold is the button's own
+   background, so the wrapper takes it over to keep the bar full width. */
+.elementor-element-34cb1dff .elementor-button-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 20px; background: #c08a4a; }
+.elementor-element.elementor-element-34cb1dff .elementor-button-wrapper .elementor-button { width: auto; }
+.elementor-element-34cb1dff .elementor-button-wrapper a.hw-topbar-call { color: #fff; font-family: var(--font-sans), sans-serif; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.elementor-element-34cb1dff .elementor-button-wrapper a.hw-topbar-call:is(:hover, :focus) { color: #fff; text-decoration: none; }
+@media (max-width: 767px) {
+  .elementor-element-34cb1dff .elementor-button-wrapper { padding-bottom: 10px; }
+  .elementor-element.elementor-element-34cb1dff .elementor-button-wrapper .elementor-button { padding-bottom: 4px; }
+}

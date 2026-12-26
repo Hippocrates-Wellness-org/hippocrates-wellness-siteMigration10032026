@@ -31,6 +31,7 @@ def main():
     path = os.path.join(ROOT, 'content', 'live-chrome.json')
     chrome = json.load(open(path, encoding='utf-8'))
     chrome['header'] = rewrite_actions(clean(extract_div(html, 'data-elementor-type="header"')))
+    chrome['footer'] = rewrite_actions(chrome['footer'])
     chrome['popups'] = {}
     for pid in MENU_POPUPS:
         div = extract_div(html, f'data-elementor-id="{pid}"')

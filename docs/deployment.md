@@ -21,7 +21,8 @@
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `FORM_WEBHOOK_URL` | No | Endpoint that receives contact-form JSON submissions (Zapier/Make/Formspree/Resend webhook). Without it, submissions are validated and logged only. |
+| `HUBSPOT_FORM_SUBMIT_DISABLE` | No | `true` stops form submissions from being sent to HubSpot (dry run; visitors see an error unless a webhook is set). |
+| `FORM_WEBHOOK_URL` | No | Endpoint that also receives form submissions as JSON (Zapier/Make etc.). Forms go to HubSpot without it. |
 
 No other env vars are needed — content is baked into the repo.
 

@@ -1,6 +1,8 @@
+import Script from 'next/script';
 import '../styles/globals.css';
 import { SiteChromeHeader, SiteChromeFooter, SitePopups } from '../components/Chrome';
 import NavScript from '../components/NavScript';
+import { HUBSPOT_PORTAL_ID } from '../lib/hubspotForms';
 import { Hanken_Grotesk, Newsreader } from 'next/font/google';
 
 const sans = Hanken_Grotesk({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-sans' });
@@ -86,6 +88,8 @@ export default function RootLayout({ children }) {
         <SiteChromeFooter />
         <SitePopups />
         <NavScript />
+        {/* HubSpot tracking code: visitor cookie, page views, booking attribution */}
+        <Script id="hs-script-loader" src={`https://js-na2.hs-scripts.com/${HUBSPOT_PORTAL_ID}.js`} strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -31,9 +31,9 @@ global palette and fonts were reused in `styles/globals.css`.
   are not reproduced 1:1.
 - **Blog/Podcast/Archive indexes**: WordPress used Elementor "posts" widgets;
   here the indexes are generated lists appended after the page content.
-- **Contact form**: rebuilt as a React form + API route. Set
-  `FORM_WEBHOOK_URL` in Vercel env to deliver submissions (Zapier/Make/
-  Formspree/Resend webhook). Without it, submissions validate and log only.
+- **Forms**: the contact form and the Plan / Ambassadors / Corporate forms post
+  to `/api/contact`, which delivers to HubSpot (`lib/hubspotForms.js`). Visitors
+  see an error if delivery fails, so leads are not lost silently.
 - **Elementor forms** (booking, newsletter signups in popups): not reproduced —
   they were popup widgets whose submissions went to an internal table. Add a
   form provider per form as needed.

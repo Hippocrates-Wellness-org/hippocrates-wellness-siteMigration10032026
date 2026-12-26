@@ -12,7 +12,7 @@ metadata were preserved; the site is now a static site deployed on Vercel.
   and other custom post types
 - Media served from `public/wp-content/uploads/` (original paths preserved)
 - Brand palette/fonts from the site's Elementor kit in `styles/globals.css`
-- Contact form: `components/ContactForm.jsx` → `app/api/contact`
+- Forms: `components/ContactForm.jsx` and the Elementor forms (`components/NavScript.jsx`) → `app/api/contact` → HubSpot forms (`lib/hubspotForms.js`)
 - Redirects: `next.config.mjs` reads `content/redirects.json` (former
   WordPress Redirection plugin rules)
 
@@ -42,7 +42,8 @@ every other branch gets a preview deployment. Details in `docs/deployment.md`.
 
 | Variable | Purpose |
 |---|---|
-| `FORM_WEBHOOK_URL` | (optional) webhook receiving contact-form submissions |
+| `HUBSPOT_FORM_SUBMIT_DISABLE` | (optional) `true` stops forms from sending to HubSpot (dry run) |
+| `FORM_WEBHOOK_URL` | (optional) also POST each form submission to this endpoint |
 
 ## Content management
 

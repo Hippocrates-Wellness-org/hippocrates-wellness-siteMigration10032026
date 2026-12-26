@@ -5,7 +5,7 @@
 | elementor + elementor-pro | Page builder | Rendered HTML from `post_content` + `styles/globals.css` | Elementor itself does not run on Vercel; layout approximated |
 | wordpress-seo (Yoast) | SEO meta, sitemaps | Next.js `metadata` per page, `app/sitemap.js`, `app/robots.js` | Titles/descriptions/canonicals/OG migrated |
 | redirection | 301 redirects | `next.config.mjs` `redirects()` from `content/redirects.json` | 8 rules migrated |
-| contact-form-7 | Contact forms | `components/ContactForm.jsx` → `POST /api/contact` | Delivery via `FORM_WEBHOOK_URL` env |
+| contact-form-7 | Contact forms | `components/ContactForm.jsx` → `POST /api/contact` | Delivered to HubSpot (`lib/hubspotForms.js`) |
 | advanced-google-recaptcha | Form spam protection | Honeypot field + server-side validation | Add Turnstile later if needed |
 | advanced-custom-fields (ACF) | Custom fields | Content flattened into `content/*.json` | ACF CPT definitions (podcast, recipes, magazine, journeys…) become collections |
 | custom-post-type-ui / custom-post-type-permalinks | CPT registration & URLs | Catch-all route `app/[...slug]` | Flat `/<slug>/` URLs preserved |

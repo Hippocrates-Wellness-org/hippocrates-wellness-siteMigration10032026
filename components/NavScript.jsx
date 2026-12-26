@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { handleCalendarClick } from './eventCalendar';
+import { formMeta, rememberCampaign } from './formMeta';
 
 // Minimal stand-in for the Elementor menu/form JS we don't ship.
 export default function NavScript() {
@@ -141,37 +142,22 @@ export default function NavScript() {
         }
       }
     };
-    // Elementor Pro forms (kept from the live markup) post to /api/contact, with
-    // Elementor's default in-place success/error messages.
+    // Elementor Pro forms (kept from the live markup) post to /api/contact, which
+    // delivers them to HubSpot; the result is shown in place, as Elementor does.
     const FORM_MESSAGES = {
       success: 'Your submission was successful.',
-      danger: 'Your submission failed because of an error.',
-    };
-    const fieldLabel = (form, el) => {
-      const own = el.id && form.querySelector(`label[for="${el.id}"]`);
-      const group = el.closest('.elementor-field-group')?.querySelector('.elementor-field-label');
-      const text = (el.type === 'checkbox' || el.type === 'radio') ? (group || own) : (own || group);
-      return (text?.textContent || el.placeholder || el.name).replace(/\*/g, '').trim();
+      danger: 'We could not send your form. Please try again, or call us at (561) 287-7140.',
     };
     const formPayload = (form) => {
-      const fields = new Map();
+      const fields = {};
       form.querySelectorAll('input, select, textarea').forEach((el) => {
         if (!el.name || ['submit', 'button', 'hidden'].includes(el.type)) return;
         if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
-        const value = el.value.trim();
-        if (!value) return;
         const key = el.name.replace(/^form_fields\[([^\]]*)\].*$/, '$1');
-        const f = fields.get(key) || { label: fieldLabel(form, el), type: el.type, values: [] };
-        f.values.push(el.tagName === 'SELECT' ? el.selectedOptions[0].text.trim() : value);
-        fields.set(key, f);
+        const value = el.value.trim();
+        if (value) fields[key] = fields[key] ? `${fields[key]}, ${value}` : value;
       });
-      const pick = (test) => [...fields].filter(([k, f]) => test(k, f)).map(([, f]) => f.values.join(', '));
-      return {
-        name: pick((k) => /name/i.test(k)).join(' '),
-        email: pick((k, f) => f.type === 'email' || /email/i.test(k))[0] || '',
-        subject: `${form.getAttribute('name') || 'Enquiry'} – ${document.title}`,
-        message: [...fields.values()].map((f) => `${f.label}: ${f.values.join(', ')}`).join('\n'),
-      };
+      return { formName: form.getAttribute('name'), fields, ...formMeta() };
     };
     const onSubmit = async (e) => {
       const form = e.target.closest?.('form.elementor-form');
@@ -213,6 +199,7 @@ export default function NavScript() {
         c.style.setProperty('--stretch-width', `${width}px`);
       });
     };
+    rememberCampaign();
     stretch();
     window.addEventListener('resize', stretch);
     document.addEventListener('click', onClick);

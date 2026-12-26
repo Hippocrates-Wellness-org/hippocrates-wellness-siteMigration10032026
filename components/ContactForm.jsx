@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { formMeta } from './formMeta';
 
 // React re-implementation of the WordPress Contact Form 7 form
-// (name / email / subject / message). Posts to /api/contact.
+// (name / email / phone / subject / message). Posts to /api/contact, which delivers to HubSpot.
 export default function ContactForm() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
@@ -12,13 +13,22 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus('sending');
     setError('');
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const [firstname, ...rest] = fd.get('name').trim().split(/\s+/);
+    const subject = fd.get('subject').trim();
     const payload = {
-      name: fd.get('name'),
-      email: fd.get('email'),
-      subject: fd.get('subject'),
-      message: fd.get('message'),
-      company: fd.get('company'), // honeypot
+      formName: 'Contact',
+      fields: {
+        firstname,
+        lastname: rest.join(' '),
+        email: fd.get('email'),
+        phone: fd.get('phone'),
+        // The HubSpot form has no subject field
+        message: [subject && `Subject: ${subject}`, fd.get('message')].filter(Boolean).join('\n'),
+      },
+      website_url: fd.get('website_url'), // honeypot
+      ...formMeta(),
     };
     try {
       const res = await fetch('/api/contact/', {
@@ -28,8 +38,8 @@ export default function ContactForm() {
       });
       const body = await res.json();
       if (!res.ok || !body.ok) throw new Error(body.error || 'Submission failed');
+      form.reset();
       setStatus('sent');
-      e.target.reset();
     } catch (err) {
       setError(err.message || 'There was an error trying to send your message. Please try again later.');
       setStatus('error');
@@ -43,7 +53,7 @@ export default function ContactForm() {
   return (
     <form className="contact-form" onSubmit={onSubmit}>
       <p className="visually-hidden" aria-hidden="true">
-        <label>Company <input name="company" tabIndex={-1} autoComplete="off" /></label>
+        <label>Website <input name="website_url" tabIndex={-1} autoComplete="off" /></label>
       </p>
       <label>
         Your name
@@ -52,6 +62,10 @@ export default function ContactForm() {
       <label>
         Your email
         <input name="email" type="email" required autoComplete="email" />
+      </label>
+      <label>
+        Your phone
+        <input name="phone" type="tel" autoComplete="tel" />
       </label>
       <label>
         Subject
