@@ -503,3 +503,6 @@ body.hw-popup-open { overflow: hidden; }
   .elementor-element-34cb1dff .elementor-button-wrapper { padding-bottom: 10px; }
   .elementor-element.elementor-element-34cb1dff .elementor-button-wrapper .elementor-button { padding-bottom: 4px; }
 }
+
+/* Links to the contact form stop below the fixed header */
+#block_sendMessage { scroll-margin-top: 170px; }

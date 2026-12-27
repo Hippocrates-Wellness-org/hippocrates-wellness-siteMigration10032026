@@ -51,7 +51,8 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={onSubmit}>
+    // The id is the target of the "Send a Message" links on the protocol pages
+    <form id="block_sendMessage" className="contact-form" onSubmit={onSubmit}>
       <p className="visually-hidden" aria-hidden="true">
         <label>Website <input name="website_url" tabIndex={-1} autoComplete="off" /></label>
       </p>
